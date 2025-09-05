@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Playlist de uma garota breguinha</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <main class="container" role="main" aria-label="Kawaii Pixel Music Player">
+    <header class="header">
+      <h1>Playlist de uma garota breguinha</h1>
+      <div class="top-row">
+        <div class="now-playing" aria-live="polite">
+          <img id="now-thumb" class="now-thumb" src="img/lorde.jpg" alt="Capa da faixa atual" />
+          <div class="now-meta">
+            <div id="now-title" class="now-title">—</div>
+            <div id="now-artist" class="now-artist">—</div>
+          </div>
+        </div>
+        <div class="time-wrap">
+          <div id="time-label" class="time-label" aria-live="polite">00:00 / 00:00</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="player-area">
+      <ul id="playlist" class="playlist" role="list" aria-label="Lista de músicas">
+        <!-- items gerados pelo script -->
+      </ul>
+
+      <div class="visual-wrap" aria-hidden="true">
+        <canvas id="visualizer" width="640" height="96"></canvas>
+      </div>
+
+      <div class="controls" role="group" aria-label="Controles do player">
+        <button id="prev" class="control" title="Anterior (←)" aria-label="Anterior" type="button">
+          <svg fill="white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M6 4h2v16H6V4zm12 0h-2v2h-2v3h-2v2h-2v2h2v3h2v2h2v2h2V4z"/>
+          </svg>
+        </button>
+
+        <button id="play-pause" class="control big" title="Tocar / Pausar (Espaço)" aria-label="Tocar" type="button">
+          <svg id="play-icon" fill="white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M10 20H8V4h2v2h2v3h2v2h2v2h-2v2h-2v3h-2v2z"/>
+          </svg>
+          <svg id="pause-icon" fill="white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="display:none;">
+            <path d="M10 4H5v16h5V4zm9 0h-5v16h5V4z"/>
+          </svg>
+        </button>
+
+        <button id="next" class="control" title="Próxima (→)" aria-label="Próxima" type="button">
+          <svg fill="white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M6 4h2v2h2v2h2v2h2v4h-2v2h-2v2H8v2H6V4zm12 0h-2v16h2V4z"/>
+          </svg>
+        </button>
+
+        <button id="shuffle" class="control" title="Aleatório (S)" aria-label="Aleatório" type="button">
+          <svg fill="white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M18 5h-2v2h2v2h-6v2h-2v6H2v2h8v-2h2v-6h6v2h-2v2h2v-2h2v-2h2V9h-2V7h-2V5zM2 9h6v2H2V9zm20 10v-2h-8v2h8z"/>
+          </svg>
+        </button>
+
+        <button id="repeat" class="control" title="Repetir (R)" aria-label="Repetir" type="button">
+          <svg fill="white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M11 1H9v2h2v2H5v2H3v10h2v2h2v-2H5V7h6v2H9v2h2V9h2V7h2V5h-2V3h-2V1zm8 4h-2v2h2v10h-6v-2h2v-2h-2v2h-2v2H9v2h2v2h2v2h2v-2h-2v-2h6v-2h2V7h-2V5z"/>
+          </svg>
+        </button>
+
+        <button id="mute" class="control" title="Volume" aria-label="Volume" type="button">
+          <svg id="volume-icon" fill="white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M15 2h-2v2h-2v2H9v2H5v8h4v2h2v2h2v2h2V2zm-4 16v-2H9v-2H7v-4h2V8h2V6h2v12h-2zm6-8h2v4h-2v-4z"/>
+          </svg>
+        </button>
+
+        <input id="volume" class="volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume" />
+      </div>
+
+      <div id="progress-container" class="progress-container" role="slider" aria-label="Barra de progresso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+        <div id="progress" class="progress"></div>
+      </div>
+    </section>
+
+    <audio id="audio" preload="metadata"></audio>
+
+    <div id="modal-overlay" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal" role="document">
+        <button id="modal-close" class="close-btn" aria-label="Fechar">×</button>
+        <img id="modal-cover" class="modal-cover" src="" alt="Capa"/>
+        <div class="modal-title" id="modal-title"></div>
+        <div class="modal-artist" id="modal-artist"></div>
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js" type="module"></script>
+</body>
+</html>
