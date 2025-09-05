@@ -9,17 +9,18 @@
   --radius:12px;
 }
 
+/* global */
 *{box-sizing:border-box}
 html,body{height:100%}
 body{
   margin:0;
   display:flex;
-  align-items:center;
+  align-items:flex-start;
   justify-content:center;
   font-family:"Press Start 2P", monospace;
-  background: linear-gradient(180deg,var(--bg),#fff7ff 140%);
+  background: var(--bg);
   color:var(--ink);
-  padding:20px;
+  padding:40px 20px;
 }
 
 /* container principal */
@@ -38,13 +39,36 @@ body{
 
 /* header */
 .header{display:flex; flex-direction:column; gap:8px}
-h1{margin:0; text-align:center; color:var(--pink); font-size:1.05rem;
-  text-shadow:2px 2px 0 #fff, 4px 4px 0 var(--pink-2);}
+h1{
+  margin:0;
+  text-align:center;
+  color:var(--pink); 
+  font-size:1.05rem;
+  text-shadow:2px 2px 0 #fff, 4px 4px 0 var(--pink-2);
+}
 
 /* top row */
-.top-row{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap}
-.now-playing{display:flex; align-items:center; gap:10px}
-.now-thumb{width:72px; height:72px; border-radius:12px; border:4px solid var(--pink); box-shadow:2px 2px 0 var(--pink-2); image-rendering:pixelated}
+.top-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.now-playing{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.now-thumb{
+  width:72px; 
+  height:72px; 
+  border-radius:12px; 
+  border:4px solid var(--pink); 
+  box-shadow:2px 2px 0 var(--pink-2); 
+  image-rendering:pixelated;
+}
 .now-meta{min-width:0}
 .now-title{font-size:1rem; font-weight:bold; color:var(--ink)}
 .now-artist{font-size:0.75rem; color:var(--blue-2); margin-top:6px}
@@ -52,23 +76,57 @@ h1{margin:0; text-align:center; color:var(--pink); font-size:1.05rem;
 /* player-area */
 .player-area{display:flex; flex-direction:column; gap:12px}
 .playlist{
-  list-style:none; margin:0; padding:10px; border-radius:12px; max-height:320px; overflow:auto;
-  background:#e6f7ff; border:4px solid var(--blue); box-shadow: inset 4px 4px 0 var(--blue);
-  display:flex; flex-direction:column; gap:8px;
+  list-style:none; 
+  margin:0; 
+  padding:10px; 
+  border-radius:12px; 
+  max-height:320px; 
+  overflow:auto;
+  background:#e6f7ff; 
+  border:4px solid var(--blue); 
+  box-shadow: inset 4px 4px 0 var(--blue);
+  display:flex; 
+  flex-direction:column; 
+  gap:8px;
 }
 .playlist li{
-  display:flex; align-items:center; gap:12px; padding:8px; border-radius:10px; background:transparent;
-  transition: transform .06s, background .12s, box-shadow .12s; cursor:pointer; position:relative;
+  display:flex; 
+  align-items:center; 
+  gap:12px; 
+  padding:8px; 
+  border-radius:10px; 
+  background:transparent;
+  transition: transform .06s, background .12s, box-shadow .12s; 
+  cursor:pointer; 
+  position:relative;
 }
 .playlist li:hover{background:#cbeffb; box-shadow:4px 4px 0 var(--blue)}
 .playlist li.playing{background:var(--pink-2); color:#fff; box-shadow:4px 4px 0 var(--pink)}
 .playlist li.disabled{opacity:.6; cursor:not-allowed}
-.playlist .thumb{width:56px; height:56px; border-radius:8px; border:3px solid var(--pink); image-rendering:pixelated}
+.playlist .thumb{
+  width:56px; 
+  height:56px; 
+  border-radius:8px; 
+  border:3px solid var(--pink); 
+  image-rendering:pixelated;
+}
 .track-info{flex:1; min-width:0}
 .title{font-weight:700; font-size:0.85rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .artist{font-size:0.7rem; color:#444; margin-top:6px}
 
-.control{background:var(--pink); border:none; width:48px; height:48px; border-radius:10px; box-shadow:3px 3px 0 var(--pink-2); display:inline-flex; align-items:center; justify-content:center; cursor:pointer}
+/* controls */
+.control{
+  background:var(--pink); 
+  border:none; 
+  width:48px; 
+  height:48px; 
+  border-radius:10px; 
+  box-shadow:3px 3px 0 var(--pink-2); 
+  display:inline-flex; 
+  align-items:center; 
+  justify-content:center; 
+  cursor:pointer;
+}
 .control.big{width:72px; height:72px}
 .control .icon{width:22px; height:22px}
 .control:active{transform:translateY(1px); box-shadow:1px 1px 0 var(--pink-2)}
@@ -76,11 +134,28 @@ h1{margin:0; text-align:center; color:var(--pink); font-size:1.05rem;
 .badge{font-size:9px; padding:6px; border-radius:8px; background:#ffd166; border:2px solid #e3b64f}
 
 /* visualizer */
-.visual-wrap canvas{width:100%; height:96px; border-radius:8px; background:linear-gradient(90deg,#f8ffff,#eef9ff); image-rendering:pixelated; border:3px solid var(--blue)}
+.visual-wrap canvas{
+  width:100%; 
+  height:96px; 
+  border-radius:8px; 
+  background:linear-gradient(90deg,#f8ffff,#eef9ff); 
+  image-rendering:pixelated; 
+  border:3px solid var(--blue);
+}
 
 /* controls area */
-.controls{display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap}
-.volume-wrap{display:flex; gap:8px; align-items:center}
+.controls{
+  display:flex; 
+  align-items:center; 
+  justify-content:center; 
+  gap:10px; 
+  flex-wrap:wrap;
+}
+.volume-wrap{
+  display:flex; 
+  gap:8px; 
+  align-items:center
+}
 .volume{width:140px}
 
 /* progress */
@@ -118,7 +193,16 @@ h1{margin:0; text-align:center; color:var(--pink); font-size:1.05rem;
 /* modal */
 .modal-overlay{position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(240,230,255,0.85); z-index:9999}
 .modal-overlay.active{display:flex}
-.modal{background:var(--card); border:6px solid var(--pink); padding:18px; border-radius:12px; box-shadow:8px 8px 0 var(--pink-2); width:360px; text-align:center; position:relative}
+.modal{
+  background:var(--card); 
+  border:6px solid var(--pink); 
+  padding:18px; 
+  border-radius:12px; 
+  box-shadow:8px 8px 0 var(--pink-2); 
+  width:360px; 
+  text-align:center; 
+  position:relative
+}
 .close-btn{position:absolute; right:26px; top:26px; background:var(--pink); border-radius:8px; border:none; width:32px; height:32px; color:#fff}
 .modal-cover{width:256px; height:256px; border-radius:12px; border:4px solid var(--pink); image-rendering:pixelated}
 .modal-title{font-weight:700; color:var(--pink); margin-top:12px}
@@ -128,17 +212,61 @@ h1{margin:0; text-align:center; color:var(--pink); font-size:1.05rem;
 /* footer */
 .footer{text-align:center; font-size:10px; color:#666}
 
-/* responsive */
+/* responsive improvements */
 @media (max-width:760px){
   .container{padding:12px}
-  .now-thumb{width:56px;height:56px}
+  h1{font-size:0.95rem; text-shadow:1px 1px 0 #fff, 2px 2px 0 var(--pink-2);}
+  .now-thumb{width:48px;height:48px; border-width:3px}
+  .now-title{font-size:0.9rem}
+  .now-artist{font-size:0.65rem; margin-top:4px}
+  .playlist{max-height:240px; gap:6px}
+  .playlist .thumb{width:48px; height:48px; border-width:2px}
+  .title{font-size:0.75rem}
+  .artist{font-size:0.6rem; margin-top:4px}
+  .control{width:36px; height:36px}
+  .control.big{width:56px; height:56px}
+  .control .icon{width:18px; height:18px}
+  .badge{font-size:8px; padding:4px}
+  .volume{width:100px}
+  .progress-container{height:12px}
+  .progress::after{width:12px;height:12px}
   .visual-wrap canvas{height:64px}
-  .volume{width:110px}
+  .modal{width:280px; padding:12px}
+  .modal-cover{width:192px; height:192px; border-width:3px}
+  .modal-title{font-size:0.85rem}
+  .modal-artist{font-size:0.75rem}
+  .modal-body{font-size:10px}
 }
-@media (max-width:400px){
-  .top-row{flex-direction:column; align-items:center}
-  .now-playing{flex-direction:column; align-items:center; text-align:center}
-  .now-meta{align-items:center}
-  .controls{flex-direction:column; gap:6px}
-  .volume-wrap{justify-content:center}
+
+@media (max-width:500px){
+  .top-row{
+    flex-wrap: wrap; 
+    justify-content: center; 
+    gap:6px;
+  }
+  .now-playing{
+    flex-wrap: wrap;
+    justify-content: center;
+    gap:4px;
+  }
+  .now-meta{min-width:120px; text-align:center}
+  .controls{
+    flex-wrap: wrap;
+    justify-content: center;
+    gap:4px;
+  }
+  .volume-wrap{
+    justify-content:center;
+    gap:4px;
+  }
+  .playlist li{padding:4px; gap:4px}
+  .playlist .thumb{width:40px; height:40px; border-width:2px}
+  .modal{width:260px; padding:10px}
+  .modal-cover{width:160px; height:160px; border-width:2px}
+  .h1{font-size:0.85rem}
+  .now-title{font-size:0.8rem}
+  .now-artist{font-size:0.6rem}
+  .title{font-size:0.7rem}
+  .artist{font-size:0.55rem}
+  .badge{font-size:7px; padding:3px}
 }
